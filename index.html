@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light" />
+<meta name="color-scheme" content="only light" />
 <meta name="theme-color" content="#faf7f0" />
 <meta name="description" content="Arunprasath S — Senior Software Engineer in Coimbatore, Tamil Nadu. Cloud-native applications, multi-cloud infrastructure across Azure, GCP and AWS, Go backend development, automation and security operations." />
 <meta property="og:type" content="profile" />
@@ -22,6 +22,10 @@
 <title>Arunprasath S — Senior Software Engineer</title>
 <style>
   :root{
+    /* Bright ivory design in every browser: "only light" opts out of
+       phone-browser auto-dark repainting, which was turning the lower
+       hero black behind the dark role/introduction text. */
+    color-scheme:only light;
     --bg:#faf7f0;
     --surface:#ffffff;
     --wash-champagne:#f5eedd;
@@ -46,10 +50,10 @@
     --mono:"SF Mono",ui-monospace,"JetBrains Mono",Menlo,Consolas,monospace;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  html{scroll-behavior:smooth;background-color:#faf7f0}
   html,body{overflow-x:clip}
   body{
-    margin:0;color:var(--ink);background:var(--bg);
+    margin:0;color:#1b1712;background-color:#faf7f0;
     font-family:var(--sans);font-size:17px;line-height:1.65;font-weight:400;
     -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
@@ -111,11 +115,12 @@
 
   /* ---------- Hero ---------- */
   .hero{
-    position:relative;text-align:center;
+    position:relative;text-align:center;color:#1b1712;
     padding:clamp(3.8rem,9vh,6.5rem) 0 0;
-    background:
-      radial-gradient(760px 420px at 50% -60px,rgba(233,216,174,.5),transparent 70%),
-      var(--bg);
+    /* Solid ivory first, champagne glow layered over it: the hero can
+       never fall through to a dark canvas below the glow. */
+    background-color:#faf7f0;
+    background-image:radial-gradient(760px 420px at 50% -60px,rgba(233,216,174,.5),rgba(250,247,240,0) 70%);
   }
   .pill-label{
     display:inline-flex;align-items:center;gap:.6rem;
@@ -127,7 +132,7 @@
   .hero h1{margin:2.35rem 0 0;font-weight:800}
   .greeting{
     display:block;font-size:clamp(1rem,2.4vw,1.12rem);line-height:1.35;
-    font-weight:600;letter-spacing:-.01em;color:var(--muted);
+    font-weight:600;letter-spacing:-.01em;color:#554d42;
   }
   .hero-name{
     display:block;margin-top:.3rem;
@@ -147,11 +152,11 @@
   }
   .identity{
     margin:1.35rem 0 0;font-size:clamp(1.05rem,2.6vw,1.25rem);
-    font-weight:700;letter-spacing:-.02em;color:var(--ink);
+    font-weight:700;letter-spacing:-.02em;color:#1b1712;
   }
-  .identity span{color:var(--faint);font-weight:500}
+  .identity span{color:#6e6455;font-weight:500}
   .positioning{
-    margin:1.3rem auto 0;max-width:37rem;color:var(--muted);
+    margin:1.3rem auto 0;max-width:37rem;color:#554d42;
     font-size:clamp(1.02rem,2.4vw,1.16rem);line-height:1.7;text-wrap:balance;
   }
   .hero-actions{
@@ -412,6 +417,20 @@
   .footer-links{display:flex;gap:1.4rem}
   .footer-links a{color:var(--muted);text-decoration:none;font-weight:500;padding:.4rem 0}
   .footer-links a:hover{color:var(--ink)}
+
+  /* Phones set to dark mode still get the bright ivory hero: re-assert
+     the light palette so no dark canvas shows behind the hero text. */
+  @media (prefers-color-scheme:dark){
+    html,body{background-color:#faf7f0;color:#1b1712}
+    .nav{background:rgba(250,247,240,.94)}
+    .hero{background-color:#faf7f0;color:#1b1712}
+    .greeting{color:#554d42}
+    .identity{color:#1b1712}
+    .identity span{color:#6e6455}
+    .positioning{color:#554d42}
+    .pill-label,.btn-quiet{background-color:#ffffff;color:#1b1712}
+    .pill-label{color:#554d42}
+  }
 
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
