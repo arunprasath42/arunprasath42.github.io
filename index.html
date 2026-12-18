@@ -18,7 +18,7 @@
 <link rel="icon" href="data:," />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Grand+Hotel&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <title>Arunprasath S — Senior Software Engineer</title>
 <style>
   :root{
@@ -135,14 +135,14 @@
     font-weight:600;letter-spacing:-.01em;color:#554d42;
   }
   .hero-name{
-    display:block;margin-top:.3rem;
-    font-family:"Grand Hotel","Snell Roundhand","Apple Chancery","Segoe Script",cursive;
-    font-size:clamp(3.4rem,13.5vw,9rem);line-height:1.28;
-    font-weight:400;letter-spacing:0;
+    display:block;margin-top:.45rem;
+    font-family:var(--sans);
+    font-size:clamp(2.9rem,10.5vw,7.4rem);line-height:1.02;
+    font-weight:800;letter-spacing:-.05em;color:var(--ink);text-wrap:balance;
   }
-  .hero-name-text{
-    display:inline-block;padding:.14em .18em .22em;margin-inline:-.18em;
-    background:linear-gradient(100deg,#8a5f1d 0%,#7c4dff 38%,#d6336c 72%,#c2541a 100%);
+  .hero-name-text{display:inline-block;padding:.06em .04em .1em}
+  .hero-name .accent-word{
+    background:var(--accent-gradient);
     -webkit-background-clip:text;background-clip:text;color:transparent;
   }
   .hero-name::after{
@@ -462,7 +462,7 @@
     <span class="pill-label"><span class="dot" aria-hidden="true"></span>Cloud-native &middot; Backend &middot; Security</span>
     <h1>
       <span class="greeting">Hello, I&rsquo;m</span>
-      <span class="hero-name"><span class="hero-name-text">Arunprasath S</span></span>
+      <span class="hero-name"><span class="hero-name-text">Arunprasath <span class="accent-word">S</span></span></span>
     </h1>
     <p class="identity">Senior Software Engineer <span>&middot; Coimbatore, Tamil Nadu</span></p>
     <p class="positioning">I build cloud-native applications, multi-cloud infrastructure and automation &mdash; scalable, secure, production-ready systems across backend development and security operations.</p>
